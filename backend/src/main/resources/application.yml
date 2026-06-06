@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: pr-review-agent-backend
+  
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    timeout: 2000ms
+    jedis:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+
+# GitHub Configuration
+github:
+  token: ${GITHUB_TOKEN:your-github-token-here}
+  api:
+    url: https://api.github.com
+  webhook:
+    secret: ${GITHUB_WEBHOOK_SECRET:your-webhook-secret-here}
+
+# Agent Server Configuration
+agent:
+  server:
+    url: ${AGENT_SERVER_URL:http://localhost:8000}
+
+logging:
+  level:
+    root: INFO
+    controller: DEBUG
+    service: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
